@@ -23,6 +23,7 @@ form.addEventListener("submit", (e) => {
   // Clear previous state
   resultDiv.classList.remove("text-red-600");
   resultDiv.textContent = "Solving...";
+  resultFormulaDiv.textContent = "";
 
   try {
     const solutionObj = solve(numStr);
@@ -55,7 +56,7 @@ form.addEventListener("submit", (e) => {
       "Error processing input. Check console for details.";
     resultDiv.classList.add("text-red-600");
     console.error(err);
+  } finally {
+    showResultSection();
   }
-
-  showResultSection()
 });
